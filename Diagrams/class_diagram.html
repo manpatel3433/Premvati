@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; padding: 20px; background: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; }
+    svg { display: block; margin: 0 auto; background: #ffffff; }
+    .box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .header-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; font-weight: bold; }
+    .title { font-size: 15px; font-weight: bold; text-anchor: middle; fill: #000000; }
+    .attr { font-size: 11px; fill: #000000; font-family: 'Segoe UI', Consolas, monospace; }
+    .method { font-size: 11px; fill: #000000; font-family: 'Segoe UI', Consolas, monospace; }
+    .line { stroke: #000000; stroke-width: 1.5; fill: none; }
+    .dashed-line { stroke: #000000; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; }
+    .badge { font-size: 13px; font-weight: bold; fill: #000000; }
+    .mult { font-size: 11px; font-weight: bold; fill: #000000; }
+  </style>
+</head>
+<body>
+  <svg width="1000" height="1350" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Inheritance Arrow -->
+      <marker id="inherit" markerWidth="14" markerHeight="14" refX="14" refY="7" orient="auto">
+        <polygon points="0 0, 14 7, 0 14" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+      </marker>
+      <!-- Association Arrow -->
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+        <polygon points="0 0, 10 5, 0 10" fill="#000000"/>
+      </marker>
+      <!-- Composition Diamond -->
+      <marker id="comp" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto">
+        <polygon points="0 7, 7 0, 14 7, 7 14" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+      </marker>
+      <!-- Aggregation Diamond -->
+      <marker id="aggr" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto">
+        <polygon points="0 7, 7 0, 14 7, 7 14" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+      </marker>
+    </defs>
+
+    <!-- Outer Frame -->
+    <rect x="15" y="15" width="970" height="1320" fill="none" stroke="#000000" stroke-width="1.5"/>
+    
+    <!-- Top-Left Dog-ear Badge -->
+    <path d="M 15 15 L 115 15 L 115 45 L 90 55 L 15 55 Z" fill="#f8fafc" stroke="#000000" stroke-width="1.5"/>
+    <text x="25" y="38" class="badge">Class Diagram</text>
+
+    <!-- ==================== USER (SUPERCLASS) ==================== -->
+    <g transform="translate(370, 45)">
+      <rect x="0" y="0" width="260" height="175" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">User</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <!-- Attributes -->
+      <text x="12" y="48" class="attr">- userId : ObjectId</text>
+      <text x="12" y="64" class="attr">- fullName : String</text>
+      <text x="12" y="80" class="attr">- email : String</text>
+      <text x="12" y="96" class="attr">- mobileNo : String</text>
+      <text x="12" y="112" class="attr">- passwordHash : String</text>
+      <text x="12" y="128" class="attr">- role : String</text>
+      <line x1="0" y1="136" x2="260" y2="136" stroke="#000000" stroke-width="1.5"/>
+      <!-- Methods -->
+      <text x="12" y="152" class="method">+ register()</text>
+      <text x="12" y="166" class="method">+ login() / logout() / updateProfile()</text>
+    </g>
+
+    <!-- Generalization Connector Lines -->
+    <line x1="500" y1="220" x2="500" y2="260" class="line"/>
+    <line x1="220" y1="260" x2="780" y2="260" class="line"/>
+    <!-- Down to Admin -->
+    <line x1="220" y1="260" x2="220" y2="300" class="line" marker-start="url(#aggr)"/>
+    <!-- Down to Customer -->
+    <line x1="780" y1="260" x2="780" y2="300" class="line" marker-start="url(#aggr)"/>
+
+    <!-- ==================== ADMIN (SUBCLASS) ==================== -->
+    <g transform="translate(90, 300)">
+      <rect x="0" y="0" width="260" height="195" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">Admin</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="50" class="attr">- adminId : ObjectId</text>
+      <text x="12" y="68" class="attr">- branchAccess : List&lt;ObjectId&gt;</text>
+      <line x1="0" y1="78" x2="260" y2="78" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="98" class="method">+ manageBranches()</text>
+      <text x="12" y="116" class="method">+ manageMenuDishes()</text>
+      <text x="12" y="134" class="method">+ setMealCutoffTimes()</text>
+      <text x="12" y="152" class="method">+ viewLiveKDSQueue()</text>
+      <text x="12" y="170" class="method">+ generateSalesReport()</text>
+      <text x="12" y="188" class="method">+ viewAllOrders()</text>
+    </g>
+
+    <!-- ==================== CUSTOMER (SUBCLASS) ==================== -->
+    <g transform="translate(650, 300)">
+      <rect x="0" y="0" width="260" height="195" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">Customer</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="50" class="attr">- customerId : ObjectId</text>
+      <text x="12" y="68" class="attr">- loyaltyPoints : int</text>
+      <line x1="0" y1="78" x2="260" y2="78" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="98" class="method">+ browseSattvicMenu()</text>
+      <text x="12" y="116" class="method">+ filterFaraliFastingItems()</text>
+      <text x="12" y="134" class="method">+ addItemsToCart()</text>
+      <text x="12" y="152" class="method">+ placeFoodOrder()</text>
+      <text x="12" y="170" class="method">+ makeUPIPayment()</text>
+      <text x="12" y="188" class="method">+ postFoodReview()</text>
+    </g>
+
+    <!-- Connect Admin to Payment (dotted link as per ref) -->
+    <path d="M 90 400 L 50 400 L 50 590 L 90 590" class="line"/>
+
+    <!-- ==================== PAYMENT ==================== -->
+    <g transform="translate(90, 540)">
+      <rect x="0" y="0" width="240" height="160" class="box"/>
+      <rect x="0" y="0" width="240" height="30" class="header-box"/>
+      <text x="120" y="20" class="title">Payment</text>
+      <line x1="0" y1="30" x2="240" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- paymentId : ObjectId</text>
+      <text x="12" y="65" class="attr">- paymentDate : Date</text>
+      <text x="12" y="82" class="attr">- amount : double</text>
+      <text x="12" y="99" class="attr">- paymentMethod : String</text>
+      <text x="12" y="116" class="attr">- paymentStatus : String</text>
+      <line x1="0" y1="124" x2="240" y2="124" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="142" class="method">+ processUPIQR()</text>
+      <text x="12" y="155" class="method">+ verifyPaymentStatus()</text>
+    </g>
+
+    <!-- Connector: Payment to Invoice (Diamond Composition) -->
+    <line x1="330" y1="620" x2="410" y2="670" class="line" marker-start="url(#comp)"/>
+
+    <!-- ==================== INVOICE ==================== -->
+    <g transform="translate(410, 640)">
+      <rect x="0" y="0" width="200" height="165" class="box"/>
+      <rect x="0" y="0" width="200" height="30" class="header-box"/>
+      <text x="100" y="20" class="title">Invoice</text>
+      <line x1="0" y1="30" x2="200" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- invoiceNo : String</text>
+      <text x="12" y="66" class="attr">- invoiceDate : Date</text>
+      <text x="12" y="84" class="attr">- taxGST : double</text>
+      <text x="12" y="102" class="attr">- totalAmount : double</text>
+      <line x1="0" y1="110" x2="200" y2="110" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="128" class="method">+ generateInvoice()</text>
+      <text x="12" y="144" class="method">+ downloadPDF()</text>
+      <text x="12" y="160" class="method">+ downloadExcel()</text>
+    </g>
+
+    <!-- Connector: Customer to Order -->
+    <line x1="780" y1="495" x2="780" y2="540" class="line" marker-end="url(#comp)"/>
+    <text x="790" y="525" class="mult">1..*</text>
+
+    <!-- ==================== ORDER ==================== -->
+    <g transform="translate(650, 540)">
+      <rect x="0" y="0" width="260" height="195" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">Order</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- orderId : ObjectId</text>
+      <text x="12" y="65" class="attr">- tokenNumber : int</text>
+      <text x="12" y="82" class="attr">- orderDate : Date</text>
+      <text x="12" y="99" class="attr">- orderType : String</text>
+      <text x="12" y="116" class="attr">- totalAmount : double</text>
+      <text x="12" y="133" class="attr">- orderStatus : String</text>
+      <line x1="0" y1="140" x2="260" y2="140" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="158" class="method">+ createOrder()</text>
+      <text x="12" y="174" class="method">+ updateOrderStatus()</text>
+      <text x="12" y="190" class="method">+ cancelOrder() / viewOrder()</text>
+    </g>
+
+    <!-- Connector: Order to Invoice -->
+    <line x1="650" y1="670" x2="610" y2="670" class="line" marker-start="url(#comp)"/>
+
+    <!-- ==================== REPORT (ADMIN) ==================== -->
+    <g transform="translate(90, 770)">
+      <rect x="0" y="0" width="240" height="150" class="box"/>
+      <rect x="0" y="0" width="240" height="30" class="header-box"/>
+      <text x="120" y="20" class="title">Report</text>
+      <line x1="0" y1="30" x2="240" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- reportId : ObjectId</text>
+      <text x="12" y="66" class="attr">- reportType : String</text>
+      <text x="12" y="84" class="attr">- generatedDate : Date</text>
+      <line x1="0" y1="92" x2="240" y2="92" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="112" class="method">+ generateSalesReport()</text>
+      <text x="12" y="128" class="method">+ exportPDF()</text>
+      <text x="12" y="144" class="method">+ exportExcel()</text>
+    </g>
+
+    <!-- Connector Admin to Report -->
+    <path d="M 90 450 L 50 450 L 50 830 L 90 830" class="line"/>
+
+    <!-- ==================== MENU ITEM (REPLACES COTTAGE) ==================== -->
+    <g transform="translate(650, 800)">
+      <rect x="0" y="0" width="260" height="200" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">MenuItem</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- itemId : ObjectId</text>
+      <text x="12" y="65" class="attr">- itemName : String</text>
+      <text x="12" y="82" class="attr">- category : String</text>
+      <text x="12" y="99" class="attr">- price : double</text>
+      <text x="12" y="116" class="attr">- isSattvic / isFarali : boolean</text>
+      <text x="12" y="133" class="attr">- isAvailable : boolean</text>
+      <line x1="0" y1="140" x2="260" y2="140" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="158" class="method">+ addDish()</text>
+      <text x="12" y="174" class="method">+ editPrice() / removeDish()</text>
+      <text x="12" y="190" class="method">+ toggleAvailability()</text>
+    </g>
+
+    <!-- Connector Order to MenuItem -->
+    <line x1="780" y1="735" x2="780" y2="800" class="line" marker-start="url(#comp)"/>
+    <text x="790" y="770" class="mult">1..*</text>
+
+    <!-- ==================== REVIEW ==================== -->
+    <g transform="translate(380, 880)">
+      <rect x="0" y="0" width="200" height="135" class="box"/>
+      <rect x="0" y="0" width="200" height="30" class="header-box"/>
+      <text x="100" y="20" class="title">Review</text>
+      <line x1="0" y1="30" x2="200" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- reviewId : ObjectId</text>
+      <text x="12" y="66" class="attr">- rating : int</text>
+      <text x="12" y="84" class="attr">- comments : String</text>
+      <line x1="0" y1="92" x2="200" y2="92" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="112" class="method">+ addReview()</text>
+      <text x="12" y="128" class="method">+ viewReview()</text>
+    </g>
+
+    <!-- Connector: MenuItem to Review -->
+    <line x1="650" y1="930" x2="580" y2="930" class="line"/>
+    <text x="635" y="920" class="mult">*</text>
+
+    <!-- ==================== KITCHEN DISPLAY SYSTEM (KDS) ==================== -->
+    <g transform="translate(90, 990)">
+      <rect x="0" y="0" width="240" height="150" class="box"/>
+      <rect x="0" y="0" width="240" height="30" class="header-box"/>
+      <text x="120" y="20" class="title">KitchenDisplay (KDS)</text>
+      <line x1="0" y1="30" x2="240" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- queueId : ObjectId</text>
+      <text x="12" y="66" class="attr">- activeOrders : int</text>
+      <text x="12" y="84" class="attr">- avgPrepMinutes : int</text>
+      <line x1="0" y1="92" x2="240" y2="92" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="112" class="method">+ displayFIFOOrders()</text>
+      <text x="12" y="128" class="method">+ markOrderReady()</text>
+      <text x="12" y="144" class="method">+ notifyCustomerToken()</text>
+    </g>
+
+    <!-- Connector: Order to KDS -->
+    <path d="M 650 710 L 350 710 L 350 1060 L 330 1060" class="line" marker-start="url(#aggr)"/>
+
+    <!-- ==================== BRANCH ==================== -->
+    <g transform="translate(650, 1060)">
+      <rect x="0" y="0" width="260" height="150" class="box"/>
+      <rect x="0" y="0" width="260" height="30" class="header-box"/>
+      <text x="130" y="20" class="title">Branch</text>
+      <line x1="0" y1="30" x2="260" y2="30" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="48" class="attr">- branchId : ObjectId</text>
+      <text x="12" y="66" class="attr">- branchName : String</text>
+      <text x="12" y="84" class="attr">- location : String</text>
+      <line x1="0" y1="92" x2="260" y2="92" stroke="#000000" stroke-width="1.5"/>
+      <text x="12" y="112" class="method">+ updateBranchDetails()</text>
+      <text x="12" y="128" class="method">+ getMenuCatalog()</text>
+      <text x="12" y="144" class="method">+ toggleLunchDinnerSlot()</text>
+    </g>
+
+    <!-- Connector MenuItem to Branch -->
+    <line x1="780" y1="1000" x2="780" y2="1060" class="line" marker-start="url(#aggr)"/>
+
+  </svg>
+</body>
+</html>

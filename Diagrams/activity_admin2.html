@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; padding: 20px; background: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; }
+    svg { display: block; margin: 0 auto; background: #ffffff; }
+    .action-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; rx: 8; ry: 8; }
+    .action-text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: #000000; }
+    .diamond { fill: #fff3cd; stroke: #d48806; stroke-width: 1.5; }
+    .diamond-text { font-size: 12px; font-weight: bold; text-anchor: middle; fill: #000000; }
+    .flow-line { stroke: #d32f2f; stroke-width: 2; fill: none; }
+    .sync-bar { fill: #d32f2f; }
+    .condition-text { font-size: 11px; fill: #000000; font-style: italic; }
+    .boundary { fill: none; stroke: #000000; stroke-width: 1.5; }
+  </style>
+</head>
+<body>
+  <svg width="1000" height="1350" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="redArrow" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#d32f2f"/>
+      </marker>
+    </defs>
+
+    <!-- Outer Frame -->
+    <rect x="15" y="15" width="970" height="1320" class="boundary"/>
+    <text x="500" y="38" text-anchor="middle" font-size="13" font-weight="bold">Admin 2 - Reports & Analytics</text>
+
+    <!-- Start Node -->
+    <circle cx="500" cy="65" r="14" fill="#000000"/>
+
+    <line x1="500" y1="79" x2="500" y2="120" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="440" y="120" width="120" height="40" class="action-box"/>
+    <text x="500" y="145" class="action-text">Login</text>
+
+    <line x1="500" y1="160" x2="500" y2="200" class="flow-line" marker-end="url(#redArrow)"/>
+    <polygon points="500 200, 570 230, 500 260, 430 230" class="diamond"/>
+    <text x="500" y="234" class="diamond-text">Login Validation</text>
+
+    <!-- Invalid Loop Back -->
+    <line x1="570" y1="230" x2="630" y2="230" class="flow-line"/>
+    <line x1="630" y1="230" x2="630" y2="140" class="flow-line"/>
+    <line x1="630" y1="140" x2="560" y2="140" class="flow-line" marker-end="url(#redArrow)"/>
+    <text x="590" y="220" class="condition-text">Invalid</text>
+
+    <line x1="500" y1="260" x2="500" y2="310" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- Top Sync Bar -->
+    <rect x="100" y="310" width="800" height="6" class="sync-bar"/>
+
+    <!-- ==================== LEFT BRANCH: REPORTS ==================== -->
+    <line x1="260" y1="316" x2="260" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="200" y="370" width="120" height="40" class="action-box"/>
+    <text x="260" y="395" class="action-text">Reports</text>
+
+    <line x1="260" y1="410" x2="260" y2="480" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="185" y="480" width="150" height="40" class="action-box"/>
+    <text x="260" y="505" class="action-text">Generate Reports</text>
+
+    <line x1="260" y1="520" x2="260" y2="550" class="flow-line"/>
+    <line x1="190" y1="550" x2="330" y2="550" class="flow-line"/>
+    <line x1="190" y1="550" x2="190" y2="580" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="330" y1="550" x2="330" y2="580" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="150" y="580" width="80" height="40" class="action-box"/>
+    <text x="190" y="605" class="action-text">Excel File</text>
+
+    <rect x="290" y="580" width="80" height="40" class="action-box"/>
+    <text x="330" y="605" class="action-text">PDF File</text>
+
+    <line x1="190" y1="620" x2="190" y2="655" class="flow-line"/>
+    <line x1="330" y1="620" x2="330" y2="655" class="flow-line"/>
+    <line x1="190" y1="655" x2="330" y2="655" class="flow-line"/>
+    <line x1="260" y1="655" x2="260" y2="690" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="210" y="690" width="100" height="40" class="action-box"/>
+    <text x="260" y="715" class="action-text">Download</text>
+
+    <line x1="260" y1="730" x2="260" y2="1080" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== RIGHT BRANCH: VIEW ANALYTICS ==================== -->
+    <line x1="680" y1="316" x2="680" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="620" y="370" width="120" height="40" class="action-box"/>
+    <text x="680" y="395" class="action-text">View Analytics</text>
+
+    <line x1="680" y1="410" x2="680" y2="445" class="flow-line"/>
+    <line x1="430" y1="445" x2="930" y2="445" class="flow-line"/>
+    <line x1="430" y1="445" x2="430" y2="480" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="580" y1="445" x2="580" y2="480" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="780" y1="445" x2="780" y2="480" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="930" y1="445" x2="930" y2="480" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- 1. Booking Status Overview -->
+    <rect x="360" y="480" width="140" height="46" class="action-box"/>
+    <text x="430" y="500" font-size="11" font-weight="600" text-anchor="middle">Sales Status</text>
+    <text x="430" y="516" font-size="11" font-weight="600" text-anchor="middle">Overview</text>
+    <line x1="430" y1="526" x2="430" y2="1080" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- 2. Most Ordered Dishes -->
+    <rect x="515" y="480" width="130" height="46" class="action-box"/>
+    <text x="580" y="500" font-size="11" font-weight="600" text-anchor="middle">Most Ordered</text>
+    <text x="580" y="516" font-size="11" font-weight="600" text-anchor="middle">Dishes</text>
+    <line x1="580" y1="526" x2="580" y2="1080" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- 3. Summary Box -->
+    <rect x="730" y="480" width="100" height="40" class="action-box"/>
+    <text x="780" y="505" class="action-text">Summary</text>
+
+    <line x1="780" y1="520" x2="780" y2="550" class="flow-line"/>
+    <line x1="720" y1="550" x2="840" y2="550" class="flow-line"/>
+    <line x1="720" y1="550" x2="720" y2="580" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="840" y1="550" x2="840" y2="580" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="670" y="580" width="100" height="42" class="action-box"/>
+    <text x="720" y="605" font-size="11" font-weight="600" text-anchor="middle">Order Summary</text>
+
+    <rect x="790" y="580" width="100" height="42" class="action-box"/>
+    <text x="840" y="605" font-size="11" font-weight="600" text-anchor="middle">Revenue Summary</text>
+
+    <line x1="720" y1="622" x2="720" y2="655" class="flow-line"/>
+    <line x1="840" y1="622" x2="840" y2="655" class="flow-line"/>
+    <line x1="720" y1="655" x2="840" y2="655" class="flow-line"/>
+    <line x1="780" y1="655" x2="780" y2="1080" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- 4. View All Bookings -->
+    <rect x="870" y="480" width="120" height="46" class="action-box"/>
+    <text x="930" y="500" font-size="11" font-weight="600" text-anchor="middle">View All</text>
+    <text x="930" y="516" font-size="11" font-weight="600" text-anchor="middle">Transactions</text>
+    <line x1="930" y1="526" x2="930" y2="1080" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== BOTTOM SYNC BAR ==================== -->
+    <rect x="100" y="1080" width="800" height="6" class="sync-bar"/>
+
+    <!-- Exit -> Logout -> End -->
+    <line x1="500" y1="1086" x2="500" y2="1130" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="450" y="1130" width="100" height="36" class="action-box"/>
+    <text x="500" y="1153" class="action-text">Exit</text>
+
+    <line x1="500" y1="1166" x2="500" y2="1205" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="450" y="1205" width="100" height="36" class="action-box"/>
+    <text x="500" y="1228" class="action-text">Logout</text>
+
+    <line x1="500" y1="1241" x2="500" y2="1275" class="flow-line" marker-end="url(#redArrow)"/>
+    <circle cx="500" cy="1295" r="14" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <circle cx="500" cy="1295" r="8" fill="#000000"/>
+
+  </svg>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "premvati-backend",
+  "version": "1.0.0",
+  "description": "Enterprise Multi-Branch Restaurant Management & Food Ordering Backend for Premvati",
+  "main": "server.js",
+  "scripts": {
+    "start-mongo": "powershell -Command \"New-Item -ItemType Directory -Path data -Force | Out-Null; & 'C:\\Program Files\\MongoDB\\Server\\8.2\\bin\\mongod.exe' --dbpath data --bind_ip 127.0.0.1\"",
+    "free-port": "powershell -Command \"Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; Write-Host 'Port 5000 freed!'\"",
+    "prestart": "npm run free-port",
+    "predev": "npm run free-port",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/utils/seed.js"
+  },
+  "keywords": [
+    "restaurant",
+    "pos",
+    "kds",
+    "multi-branch",
+    "premvati",
+    "express",
+    "socketio",
+    "mongodb"
+  ],
+  "author": "Premvati Engineering",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "docx": "^9.15.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "nodemailer": "^10.1.7",
+    "razorpay": "^2.9.8",
+    "socket.io": "^4.8.1"
+  }
+}

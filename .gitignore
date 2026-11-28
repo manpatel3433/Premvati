@@ -1,0 +1,45 @@
+# Dependencies
+**/node_modules/
+**/.pnp
+.pnp.js
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Backend local database & logs
+premvati-backend/data/
+*.log
+mongod.log*
+
+# Flutter / Dart / Pub
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/app.*.symbols
+**/app.*.map.json
+
+# Android / Gradle / IntelliJ
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/*.iml
+**/*.ipr
+**/*.iws
+**/local.properties
+premvati-frontend/android/app/debug/
+premvati-frontend/android/app/profile/
+premvati-frontend/android/app/release/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

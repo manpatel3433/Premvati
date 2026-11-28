@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; padding: 20px; background: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; }
+    svg { display: block; margin: 0 auto; background: #ffffff; }
+    .action-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; rx: 8; ry: 8; }
+    .action-text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: #000000; }
+    .diamond { fill: #fff3cd; stroke: #d48806; stroke-width: 1.5; }
+    .diamond-text { font-size: 12px; font-weight: bold; text-anchor: middle; fill: #000000; }
+    .flow-line { stroke: #d32f2f; stroke-width: 2; fill: none; }
+    .sync-bar { fill: #d32f2f; }
+    .condition-text { font-size: 11px; fill: #000000; font-style: italic; }
+  </style>
+</head>
+<body>
+  <svg width="1000" height="1350" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Red Arrow Marker -->
+      <marker id="redArrow" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+        <polygon points="0 0, 7 3.5, 0 7" fill="#d32f2f"/>
+      </marker>
+    </defs>
+
+    <!-- Start Node -->
+    <circle cx="500" cy="30" r="14" fill="#000000"/>
+
+    <!-- Arrow to Login -->
+    <line x1="500" y1="44" x2="500" y2="70" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- Login Box -->
+    <rect x="440" y="70" width="120" height="40" class="action-box"/>
+    <text x="500" y="95" class="action-text">Login</text>
+
+    <!-- Arrow to Validation -->
+    <line x1="500" y1="110" x2="500" y2="140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- Decision Diamond: Login Validation -->
+    <polygon points="500 140, 570 170, 500 200, 430 170" class="diamond"/>
+    <text x="500" y="174" class="diamond-text">Login Validation</text>
+
+    <!-- Invalid Loop Back to Login -->
+    <line x1="570" y1="170" x2="620" y2="170" class="flow-line"/>
+    <line x1="620" y1="170" x2="620" y2="90" class="flow-line"/>
+    <line x1="620" y1="90" x2="560" y2="90" class="flow-line" marker-end="url(#redArrow)"/>
+    <text x="580" y="160" class="condition-text">Invalid</text>
+
+    <!-- Valid Arrow down to Fork Bar -->
+    <line x1="500" y1="200" x2="500" y2="240" class="flow-line" marker-end="url(#redArrow)"/>
+    <text x="508" y="222" class="condition-text">Valid</text>
+
+    <!-- Top Synchronization / Fork Bar -->
+    <rect x="50" y="240" width="900" height="6" class="sync-bar"/>
+    <rect x="440" y="235" width="120" height="16" fill="#ffffff" stroke="#d32f2f" stroke-width="1" rx="3"/>
+    <text x="500" y="247" font-size="10" font-weight="bold" fill="#000000" text-anchor="middle">Customer Action</text>
+
+    <!-- ==================== LANE 1: PROFILE ==================== -->
+    <line x1="120" y1="246" x2="120" y2="280" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="65" y="280" width="110" height="36" class="action-box"/>
+    <text x="120" y="303" class="action-text">Edit Profile</text>
+
+    <line x1="120" y1="316" x2="120" y2="340" class="flow-line"/>
+    <line x1="60" y1="340" x2="180" y2="340" class="flow-line"/>
+    <line x1="60" y1="340" x2="60" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="180" y1="340" x2="180" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="15" y="370" width="90" height="42" class="action-box"/>
+    <text x="60" y="396" font-size="11" font-weight="600" text-anchor="middle">Edit Name</text>
+
+    <rect x="135" y="370" width="90" height="42" class="action-box"/>
+    <text x="180" y="396" font-size="11" font-weight="600" text-anchor="middle">Edit Mobile/Email</text>
+
+    <line x1="60" y1="412" x2="60" y2="445" class="flow-line"/>
+    <line x1="180" y1="412" x2="180" y2="445" class="flow-line"/>
+    <line x1="60" y1="445" x2="180" y2="445" class="flow-line"/>
+    <line x1="120" y1="445" x2="120" y2="475" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="65" y="475" width="110" height="38" class="action-box"/>
+    <text x="120" y="499" class="action-text">Change Password</text>
+
+    <line x1="120" y1="513" x2="120" y2="1140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== LANE 2: ORDER & BILLING ==================== -->
+    <line x1="310" y1="246" x2="310" y2="280" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="245" y="280" width="130" height="36" class="action-box"/>
+    <text x="310" y="303" class="action-text">Select Branch / Slot</text>
+
+    <line x1="310" y1="316" x2="310" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="245" y="370" width="130" height="36" class="action-box"/>
+    <text x="310" y="393" class="action-text">Select Food Items</text>
+
+    <line x1="310" y1="406" x2="310" y2="460" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="250" y="460" width="120" height="36" class="action-box"/>
+    <text x="310" y="483" class="action-text">Generate Bill</text>
+
+    <line x1="310" y1="496" x2="310" y2="525" class="flow-line"/>
+    <line x1="250" y1="525" x2="370" y2="525" class="flow-line"/>
+    <line x1="250" y1="525" x2="250" y2="550" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="370" y1="525" x2="370" y2="550" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="200" y="550" width="100" height="42" class="action-box"/>
+    <text x="250" y="570" font-size="10" font-weight="600" text-anchor="middle">Payment By</text>
+    <text x="250" y="584" font-size="10" font-weight="600" text-anchor="middle">UPI / QR</text>
+
+    <rect x="320" y="550" width="100" height="42" class="action-box"/>
+    <text x="370" y="570" font-size="10" font-weight="600" text-anchor="middle">Payment By</text>
+    <text x="370" y="584" font-size="10" font-weight="600" text-anchor="middle">Cash / POS</text>
+
+    <line x1="250" y1="592" x2="250" y2="620" class="flow-line"/>
+    <line x1="370" y1="592" x2="370" y2="620" class="flow-line"/>
+    <line x1="250" y1="620" x2="370" y2="620" class="flow-line"/>
+    <line x1="310" y1="620" x2="310" y2="650" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="250" y="650" width="120" height="36" class="action-box"/>
+    <text x="310" y="673" class="action-text">Generate Invoice</text>
+
+    <line x1="310" y1="686" x2="310" y2="730" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="250" y="730" width="120" height="36" class="action-box"/>
+    <text x="310" y="753" class="action-text">Send SMS / Token</text>
+
+    <line x1="310" y1="766" x2="310" y2="1140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== LANE 3: REVIEWS ==================== -->
+    <line x1="510" y1="246" x2="510" y2="280" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="460" y="280" width="100" height="36" class="action-box"/>
+    <text x="510" y="303" class="action-text">Reviews</text>
+
+    <line x1="510" y1="316" x2="510" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="455" y="370" width="110" height="36" class="action-box"/>
+    <text x="510" y="393" class="action-text">View Reviews</text>
+
+    <line x1="510" y1="406" x2="510" y2="460" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="455" y="460" width="110" height="36" class="action-box"/>
+    <text x="510" y="483" class="action-text">Post Reviews</text>
+
+    <line x1="510" y1="496" x2="510" y2="1140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== LANE 4: INVOICE DOWNLOAD ==================== -->
+    <line x1="700" y1="246" x2="700" y2="280" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="650" y="280" width="100" height="36" class="action-box"/>
+    <text x="700" y="303" class="action-text">Invoice</text>
+
+    <line x1="700" y1="316" x2="700" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="640" y="370" width="120" height="36" class="action-box"/>
+    <text x="700" y="393" class="action-text">Generate Invoice</text>
+
+    <line x1="700" y1="406" x2="700" y2="435" class="flow-line"/>
+    <line x1="645" y1="435" x2="755" y2="435" class="flow-line"/>
+    <line x1="645" y1="435" x2="645" y2="460" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="755" y1="435" x2="755" y2="460" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="605" y="460" width="80" height="38" class="action-box"/>
+    <text x="645" y="484" class="action-text">Excel File</text>
+
+    <rect x="715" y="460" width="80" height="38" class="action-box"/>
+    <text x="755" y="484" class="action-text">PDF File</text>
+
+    <line x1="645" y1="498" x2="645" y2="525" class="flow-line"/>
+    <line x1="755" y1="498" x2="755" y2="525" class="flow-line"/>
+    <line x1="645" y1="525" x2="755" y2="525" class="flow-line"/>
+    <line x1="700" y1="525" x2="700" y2="550" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="650" y="550" width="100" height="36" class="action-box"/>
+    <text x="700" y="573" class="action-text">Download</text>
+
+    <line x1="700" y1="586" x2="700" y2="1140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== LANE 5: LIVE ORDER TRACKING ==================== -->
+    <line x1="880" y1="246" x2="880" y2="280" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="830" y="280" width="100" height="36" class="action-box"/>
+    <text x="880" y="303" class="action-text">Order Track</text>
+
+    <line x1="880" y1="316" x2="880" y2="370" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="825" y="370" width="110" height="36" class="action-box"/>
+    <text x="880" y="393" class="action-text">View KDS Queue</text>
+
+    <line x1="880" y1="406" x2="880" y2="460" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="825" y="460" width="110" height="36" class="action-box"/>
+    <text x="880" y="483" class="action-text">Token Call</text>
+
+    <line x1="880" y1="496" x2="880" y2="525" class="flow-line"/>
+    <line x1="825" y1="525" x2="935" y2="525" class="flow-line"/>
+    <line x1="825" y1="525" x2="825" y2="550" class="flow-line" marker-end="url(#redArrow)"/>
+    <line x1="935" y1="525" x2="935" y2="550" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="785" y="550" width="80" height="38" class="action-box"/>
+    <text x="825" y="574" font-size="10" font-weight="600" text-anchor="middle">Dine-In Table</text>
+
+    <rect x="895" y="550" width="80" height="38" class="action-box"/>
+    <text x="935" y="574" font-size="10" font-weight="600" text-anchor="middle">Counter Pickup</text>
+
+    <line x1="825" y1="588" x2="825" y2="620" class="flow-line"/>
+    <line x1="935" y1="588" x2="935" y2="620" class="flow-line"/>
+    <line x1="825" y1="620" x2="935" y2="620" class="flow-line"/>
+    <line x1="880" y1="620" x2="880" y2="650" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <rect x="830" y="650" width="100" height="36" class="action-box"/>
+    <text x="880" y="673" class="action-text">Save Changes</text>
+
+    <line x1="880" y1="686" x2="880" y2="730" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="830" y="730" width="100" height="36" class="action-box"/>
+    <text x="880" y="753" class="action-text">Cancel Order</text>
+
+    <line x1="880" y1="766" x2="880" y2="1140" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- ==================== BOTTOM JOIN BAR ==================== -->
+    <rect x="50" y="1140" width="900" height="6" class="sync-bar"/>
+
+    <!-- Arrow down to Exit -->
+    <line x1="500" y1="1146" x2="500" y2="1180" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="450" y="1180" width="100" height="36" class="action-box"/>
+    <text x="500" y="1203" class="action-text">Exit</text>
+
+    <!-- Arrow down to Logout -->
+    <line x1="500" y1="1216" x2="500" y2="1245" class="flow-line" marker-end="url(#redArrow)"/>
+    <rect x="450" y="1245" width="100" height="36" class="action-box"/>
+    <text x="500" y="1268" class="action-text">Logout</text>
+
+    <!-- Arrow down to End Node -->
+    <line x1="500" y1="1281" x2="500" y2="1310" class="flow-line" marker-end="url(#redArrow)"/>
+
+    <!-- Final End Node (Bullseye) -->
+    <circle cx="500" cy="1325" r="14" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <circle cx="500" cy="1325" r="8" fill="#000000"/>
+
+  </svg>
+</body>
+</html>
